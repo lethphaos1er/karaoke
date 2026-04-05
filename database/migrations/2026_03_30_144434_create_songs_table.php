@@ -9,19 +9,24 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('songs', function (Blueprint $table) {
+            $table->engine = 'InnoDB'; // 🔴 IMPORTANT
+
             $table->id();
 
-            $table->string('artist');
-            $table->string('title');
+            $table->string('artist', 191);
+            $table->string('title', 191);
 
-            $table->string('artist_normalized');
-            $table->string('title_normalized');
+            $table->string('artist_normalized', 191);
+            $table->string('title_normalized', 191);
 
             $table->text('youtube_url');
 
             $table->timestamps();
 
-            $table->unique(['artist_normalized', 'title_normalized']);
+            $table->unique(
+                ['artist_normalized', 'title_normalized'],
+                'songs_unique_artist_title'
+            );
         });
     }
 
